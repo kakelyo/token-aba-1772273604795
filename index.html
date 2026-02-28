@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABA - Web3 Launchpad</title>
+    <meta name="description" content="ABA is a revolutionary Web3 launchpad project, building the future of decentralized finance.">
+    <meta name="keywords" content="ABA, Web3, launchpad, crypto, blockchain, DeFi, BSC, token">
+    <meta name="author" content="ABA Team">
+    <meta property="og:title" content="ABA - Web3 Launchpad">
+    <meta property="og:description" content="ABA is a revolutionary Web3 launchpad project, building the future of decentralized finance.">
+    <meta property="og:image" content="https://example.com/aba-og-image.jpg"> <!-- Replace with actual image URL -->
+    <meta property="og:url" content="https://example.com/aba-launchpad"> <!-- Replace with actual website URL -->
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.ico" type="image/x-icon"> <!-- Replace with actual favicon path -->
+    <style>
+        :root {
+            --dark-bg: #0a0a0a;
+            --dark-card: #121212;
+            --text-color: #f0f0f0;
+            --accent-color-primary: #00f0ff; /* Neon blue */
+            --accent-color-secondary: #ff00ff; /* Neon magenta */
+            --border-color: #2a2a2a;
+            --gradient-start: #00bfff; /* Lighter blue */
+            --gradient-end: #8a2be2; /* Violet */
+            --font-family: 'Space Mono', monospace; /* Futuristic font */
+            --header-height: 80px;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-family);
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a {
+            color: var(--accent-color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: var(--accent-color-secondary);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            color: var(--accent-color-primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 3em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-color-primary), var(--accent-color-secondary));
+            margin: 15px auto 0;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            color: var(--text-color);
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.7);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--dark-card);
+            padding: 15px 0;
+            height: var(--header-height);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--accent-color-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 30px;
+        }
+        nav ul li a {
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: var(--accent-color-secondary);
+        }
+        .lang-switcher {
+            margin-left: 20px;
+            position: relative;
+            z-index: 101;
+        }
+        .lang-switcher select {
+            background-color: var(--dark-card);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23f0f0f0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-5.4H18.2c-4.1%200-7.9%201.5-10.9%204.4-3%202.9-4.5%206.7-4.5%2010.5%200%204.1%201.5%207.9%204.5%2010.9l128.8%20127.9c3%203%206.8%204.5%2010.9%204.5s7.9-1.5%2010.9-4.5L287%2090c3-3%204.5-6.7%204.5-10.9s-1.5-7.9-4.5-10.9z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 12px;
+            padding-right: 30px;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            margin-left: 20px;
+            z-index: 102;
+        }
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1920x1080/000000/333333?text=WEB3+BACKGROUND') no-repeat center center/cover;
+            position: relative;
+            overflow: hidden;
+            margin-top: calc(-1 * var(--header-height)); /* Offset for fixed header */
+            padding-top: var(--header-height); /* Ensure content starts below header */
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,240,255,0.1) 0%, transparent 70%);
+            animation: pulse-glow 5s infinite alternate;
+            z-index: 0;
+        }
+        @keyframes pulse-glow {
+            from { opacity: 0.2; transform: scale(1); }
+            to { opacity: 0.4; transform: scale(1.1); }
+        }
+        #hero .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+        #hero .token-logo {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 30px;
+            border-radius: 50%;
+            background-color: #000;
+            border: 3px solid var(--accent-color-primary);
+            box-shadow: 0 0 30px var(--accent-color-primary);
+            object-fit: contain;
+        }
+        #hero h1 {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(to right, var(--accent-color-primary), var(--accent-color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        #hero p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            color: rgba(240, 240, 240, 0.8);
+        }
+
+        /* About Section */
+        #about .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+        #about .about-text {
+            max-width: 800px;
+            text-align: center;
+            font-size: 1.1em;
+            color: rgba(240, 240, 240, 0.9);
+        }
+
+        /* Tokenomics Section */
+        #tokenomics .tokenomics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .token-card {
+            background-color: var(--dark-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .token-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+        .token-card h3 {
+            color: var(--accent-color-secondary);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        .token-card p {
+            font-size: 1.2em;
+            color: var(--text-color);
+        }
+        .token-card p span {
+            font-weight: bold;
+            color: var(--accent-color-primary);
+        }
+
+        /* Roadmap Section */
+        #roadmap .roadmap-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        #roadmap .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-color-primary), var(--accent-color-secondary));
+            transform: translateX(-50%);
+            top: 0;
+            z-index: -1;
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+        }
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color-primary);
+            border-radius: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            left: 50%;
+            border: 3px solid var(--dark-bg);
+            box-shadow: 0 0 15px var(--accent-color-primary);
+            z-index: 1;
+        }
+        .timeline-content {
+            width: 45%;
+            background-color: var(--dark-card);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+        }
+        .timeline-content h3 {
+            color: var(--accent-color-secondary);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .timeline-content ul {
+            list-style: none;
+            padding-left: 0;
+            color: rgba(240, 240, 240, 0.9);
+            font-size: 1em;
+            text-align: left;
+        }
+        .timeline-content ul li {
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 15px;
+        }
+        .timeline-content ul li::before {
+            content: '•';
+            color: var(--accent-color-primary);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Social Links */
+        #social {
+            text-align: center;
+        }
+        .social-icons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--dark-card);
+            border: 1px solid var(--border-color);
+            color: var(--accent-color-primary);
+            font-size: 2em;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+        .social-icons a:hover {
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            color: var(--text-color);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+            border-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-card);
+            color: rgba(240, 240, 240, 0.7);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            #hero h1 {
+                font-size: 3.5em;
+            }
+            #hero p {
+                font-size: 1.2em;
+            }
+            h2 {
+                font-size: 2.5em;
+            }
+            .timeline-content {
+                width: 48%;
+            }
+        }
+        @media (max-width: 768px) {
+            header .container {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding: 0 20px;
+            }
+            .logo {
+                margin-bottom: 0;
+                order: 1;
+            }
+            .lang-switcher {
+                margin-left: auto;
+                order: 2;
+                margin-right: 15px;
+            }
+            .hamburger {
+                display: flex;
+                order: 3;
+                margin-left: 0;
+            }
+            nav {
+                display: none;
+                width: 100%;
+                background-color: var(--dark-card);
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+                border-top: 1px solid var(--border-color);
+            }
+            nav.active {
+                display: block;
+            }
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 0;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            .hamburger.active .bar:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            #hero {
+                padding-top: calc(var(--header-height) + 20px);
+            }
+            #hero h1 {
+                font-size: 2.8em;
+            }
+            #hero p {
+                font-size: 1em;
+            }
+            h2 {
+                font-size: 2em;
+            }
+            .tokenomics-grid {
+                grid-template-columns: 1fr;
+            }
+            #roadmap .roadmap-timeline::before {
+                left: 20px;
+                transform: none;
+            }
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 40px;
+            }
+            .timeline-item:after {
+                left: 20px;
+                top: 25px;
+                transform: translateX(-50%);
+            }
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+                padding: 20px;
+            }
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-right: 0;
+                margin-left: 60px;
+            }
+            .social-icons {
+                flex-wrap: wrap;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            section {
+                padding: 80px 0;
+            }
+            #hero h1 {
+                font-size: 2em;
+            }
+            #hero .token-logo {
+                width: 100px;
+                height: 100px;
+            }
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9em;
+            }
+            h2 {
+                font-size: 1.8em;
+                margin-bottom: 30px;
+            }
+            .token-card h3 {
+                font-size: 1.5em;
+            }
+            .token-card p {
+                font-size: 1em;
+            }
+            .timeline-content h3 {
+                font-size: 1.3em;
+            }
+            .timeline-content p, .timeline-content ul li {
+                font-size: 0.9em;
+            }
+            .social-icons a {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">ABA</div>
+            <div class="lang-switcher">
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="zh-tw">繁體中文</option>
+                    <option value="ja">日本語</option>
+                </select>
+            </div>
+            <div class="hamburger" id="hamburger-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#hero" data-lang-key="nav_home">Home</a></li>
+                    <li><a href="#about" data-lang-key="nav_about">About</a></li>
+                    <li><a href="#tokenomics" data-lang-key="nav_tokenomics">Tokenomics</a></li>
+                    <li><a href="#roadmap" data-lang-key="nav_roadmap">Roadmap</a></li>
+                    <li><a href="#social" data-lang-key="nav_social">Social</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <img src="logo.png" alt="ABA Token Logo" class="token-logo">
+                <h1 data-lang-key="hero_title">Pioneering the Future of Web3 Launchpads</h1>
+                <p data-lang-key="hero_subtitle">ABA empowers innovative projects with a secure, transparent, and community-driven launch platform on BSC.</p>
+                <a href="#" class="btn" data-lang-key="hero_cta">Launch App</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2 data-lang-key="about_title">About ABA</h2>
+                <div class="about-content">
+                    <p class="about-text" data-lang-key="about_text_1">
+                        ABA is at the forefront of the next generation of Web3 launchpads. Built on the secure and efficient BSC chain, we provide a robust ecosystem for groundbreaking blockchain projects to raise capital and gain visibility. Our platform prioritizes security, decentralization, and community engagement, ensuring a fair and equitable launch experience for both projects and investors.
+                    </p>
+                    <p class="about-text" data-lang-key="about_text_2">
+                        We believe in fostering innovation and driving mainstream adoption of decentralized technologies. Through rigorous vetting processes and state-of-the-art smart contracts, ABA aims to be the trusted gateway for high-potential projects, offering early access to our community and contributing to the sustainable growth of the Web3 space. Join us in building the future.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tokenomics">
+            <div class="container">
+                <h2 data-lang-key="tokenomics_title">Tokenomics</h2>
+                <div class="tokenomics-grid">
+                    <div class="token-card">
+                        <h3 data-lang-key="token_symbol">Symbol</h3>
+                        <p><span>ABA</span></p>
+                    </div>
+                    <div class="token-card">
+                        <h3 data-lang-key="token_name">Name</h3>
+                        <p><span>ABA</span></p>
+                    </div>
+                    <div class="token-card">
+                        <h3 data-lang-key="token_total_supply">Total Supply</h3>
+                        <p><span>1,000,000,000</span></p>
+                    </div>
+                    <div class="token-card">
+                        <h3 data-lang-key="token_chain">Chain</h3>
+                        <p><span>BSC</span></p>
+                    </div>
+                    <div class="token-card">
+                        <h3 data-lang-key="token_buy_tax">Buy Tax</h3>
+                        <p><span>0%</span></p>
+                    </div>
+                    <div class="token-card">
+                        <h3 data-lang-key="token_sell_tax">Sell Tax</h3>
+                        <p><span>0%</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap">
+            <div class="container">
+                <h2 data-lang-key="roadmap_title">Roadmap</h2>
+                <div class="roadmap-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3 data-lang-key="roadmap_q1_2024">Q1 2024</h3>
+                            <ul>
+                                <li data-lang-key="roadmap_q1_2024_li1">Core Platform Development & Smart Contract Audits</li>
+                                <li data-lang-key="roadmap_q1_2024_li2">Website Launch & Branding</li>
+                                <li data-lang-key="roadmap_q1_2024_li3">Community Building & Initial Partnerships</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3 data-lang-key="roadmap_q2_2024">Q2 2024</h3>
+                            <ul>
+                                <li data-lang-key="roadmap_q2_2024_li1">Public Sale & Listing on DEX</li>
+                                <li data-lang-key="roadmap_q2_2024_li2">First Project Launch on ABA Platform</li>
+                                <li data-lang-key="roadmap_q2_2024_li3">Staking & Farming Mechanisms Implementation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3 data-lang-key="roadmap_q3_2024">Q3 2024</h3>
+                            <ul>
+                                <li data-lang-key="roadmap_q3_2024_li1">DAO Governance Integration</li>
+                                <li data-lang-key="roadmap_q3_2024_li2">Cross-Chain Functionality Research & Development</li>
+                                <li data-lang-key="roadmap_q3_2024_li3">Expansion of Marketing & Global Outreach</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3 data-lang-key="roadmap_q4_2024">Q4 2024</h3>
+                            <ul>
+                                <li data-lang-key="roadmap_q4_2024_li1">NFT Marketplace Integration</li>
+                                <li data-lang-key="roadmap_q4_2024_li2">Layer 2 Scaling Solutions Exploration</li>
+                                <li data-lang-key="roadmap_q4_2024_li3">Strategic Partnerships & Ecosystem Growth</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="social">
+            <div class="container">
+                <h2 data-lang-key="social_title">Join Our Community</h2>
+                <div class="social-icons">
+                    <a href="https://t.me/ABA" target="_blank" aria-label="Join our Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://twitter.com/ABA" target="_blank" aria-label="Follow us on Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p data-lang-key="footer_copyright">&copy; 2024 ABA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_about: "About",
+                nav_tokenomics: "Tokenomics",
+                nav_roadmap: "Roadmap",
+                nav_social: "Social",
+                hero_title: "Pioneering the Future of Web3 Launchpads",
+                hero_subtitle: "ABA empowers innovative projects with a secure, transparent, and community-driven launch platform on BSC.",
+                hero_cta: "Launch App",
+                about_title: "About ABA",
+                about_text_1: "ABA is at the forefront of the next generation of Web3 launchpads. Built on the secure and efficient BSC chain, we provide a robust ecosystem for groundbreaking blockchain projects to raise capital and gain visibility. Our platform prioritizes security, decentralization, and community engagement, ensuring a fair and equitable launch experience for both projects and investors.",
+                about_text_2: "We believe in fostering innovation and driving mainstream adoption of decentralized technologies. Through rigorous vetting processes and state-of-the-art smart contracts, ABA aims to be the trusted gateway for high-potential projects, offering early access to our community and contributing to the sustainable growth of the Web3 space. Join us in building the future.",
+                tokenomics_title: "Tokenomics",
+                token_symbol: "Symbol",
+                token_name: "Name",
+                token_total_supply: "Total Supply",
+                token_chain: "Chain",
+                token_buy_tax: "Buy Tax",
+                token_sell_tax: "Sell Tax",
+                roadmap_title: "Roadmap",
+                roadmap_q1_2024: "Q1 2024",
+                roadmap_q1_2024_li1: "Core Platform Development & Smart Contract Audits",
+                roadmap_q1_2024_li2: "Website Launch & Branding",
+                roadmap_q1_2024_li3: "Community Building & Initial Partnerships",
+                roadmap_q2_2024: "Q2 2024",
+                roadmap_q2_2024_li1: "Public Sale & Listing on DEX",
+                roadmap_q2_2024_li2: "First Project Launch on ABA Platform",
+                roadmap_q2_2024_li3: "Staking & Farming Mechanisms Implementation",
+                roadmap_q3_2024: "Q3 2024",
+                roadmap_q3_2024_li1: "DAO Governance Integration",
+                roadmap_q3_2024_li2: "Cross-Chain Functionality Research & Development",
+                roadmap_q3_2024_li3: "Expansion of Marketing & Global Outreach",
+                roadmap_q4_2024: "Q4 2024",
+                roadmap_q4_2024_li1: "NFT Marketplace Integration",
+                roadmap_q4_2024_li2: "Layer 2 Scaling Solutions Exploration",
+                roadmap_q4_2024_li3: "Strategic Partnerships & Ecosystem Growth",
+                social_title: "Join Our Community",
+                footer_copyright: "&copy; 2024 ABA. All rights reserved."
+            },
+            'zh-tw': {
+                nav_home: "首頁",
+                nav_about: "關於我們",
+                nav_tokenomics: "代幣經濟",
+                nav_roadmap: "發展藍圖",
+                nav_social: "社群",
+                hero_title: "開創 Web3 Launchpad 的未來",
+                hero_subtitle: "ABA 以安全、透明、社群驅動的發射平台，賦能 BSC 上的創新專案。",
+                hero_cta: "啟動應用",
+                about_title: "關於 ABA",
+                about_text_1: "ABA 處於下一代 Web3 Launchpad 的最前線。建立在安全高效的 BSC 鏈上，我們為具突破性的區塊鏈專案提供一個強大的生態系統，以籌集資金並獲得知名度。我們的平台優先考慮安全性、去中心化和社群參與，確保為專案和投資者提供公平公正的發布體驗。",
+                about_text_2: "我們相信培養創新並推動去中心化技術的主流應用。通過嚴格的審查流程和最先進的智能合約，ABA 旨在成為高潛力專案的信任入口，為我們的社群提供早期訪問權限，並為 Web3 空間的可持續增長做出貢獻。加入我們，共建未來。",
+                tokenomics_title: "代幣經濟",
+                token_symbol: "代幣符號",
+                token_name: "代幣名稱",
+                token_total_supply: "總供應量",
+                token_chain: "區塊鏈",
+                token_buy_tax: "買入稅",
+                token_sell_tax: "賣出稅",
+                roadmap_title: "發展藍圖",
+                roadmap_q1_2024: "2024 年第一季",
+                roadmap_q1_2024_li1: "核心平台開發與智能合約審計",
+                roadmap_q1_2024_li2: "網站上線與品牌建立",
+                roadmap_q1_2024_li3: "社群建設與初步合作",
+                roadmap_q2_2024: "2024 年第二季",
+                roadmap_q2_2024_li1: "公開銷售與去中心化交易所上市",
+                roadmap_q2_2024_li2: "ABA 平台首個專案啟動",
+                roadmap_q2_2024_li3: "質押與農業機制實施",
+                roadmap_q3_2024: "2024 年第三季",
+                roadmap_q3_2024_li1: "DAO 治理整合",
+                roadmap_q3_2024_li2: "跨鏈功能研究與開發",
+                roadmap_q3_2024_li3: "行銷與全球推廣擴展",
+                roadmap_q4_2024: "2024 年第四季",
+                roadmap_q4_2024_li1: "NFT 市場整合",
+                roadmap_q4_2024_li2: "Layer 2 擴容解決方案探索",
+                roadmap_q4_2024_li3: "戰略合作與生態系統發展",
+                social_title: "加入我們的社群",
+                footer_copyright: "&copy; 2024 ABA. 版權所有。"
+            },
+            ja: {
+                nav_home: "ホーム",
+                nav_about: "概要",
+                nav_tokenomics: "トークノミクス",
+                nav_roadmap: "ロードマップ",
+                nav_social: "ソーシャル",
+                hero_title: "Web3ローンチパッドの未来を切り拓く",
+                hero_subtitle: "ABAは、BSC上での安全で透明性のある、コミュニティ主導のローンチプラットフォームで革新的なプロジェクトを支援します。",
+                hero_cta: "アプリを起動",
+                about_title: "ABAについて",
+                about_text_1: "ABAは、次世代のWeb3ローンチパッドの最前線にいます。安全で効率的なBSCチェーン上に構築されており、画期的なブロックチェーンプロジェクトが資金を調達し、可視性を獲得するための堅牢なエコシステムを提供します。当社のプラットフォームは、セキュリティ、分散化、コミュニティエンゲージメントを優先し、プロジェクトと投資家の両方に公平なローンチ体験を保証します。",
+                about_text_2: "私たちはイノベーションを育み、分散型技術の主流採用を推進することを信じています。厳格な審査プロセスと最先端のスマートコントラクトを通じて、ABAは高ポテンシャルプロジェクトの信頼できるゲートウェイとなることを目指し、コミュニティへの早期アクセスを提供し、Web3スペースの持続可能な成長に貢献します。未来を共に築きましょう。",
+                tokenomics_title: "トークノミクス",
+                token_symbol: "シンボル",
+                token_name: "名称",
+                token_total_supply: "総供給量",
+                token_chain: "チェーン",
+                token_buy_tax: "買い税",
+                token_sell_tax: "売り税",
+                roadmap_title: "ロードマップ",
+                roadmap_q1_2024: "2024年第1四半期",
+                roadmap_q1_2024_li1: "コアプラットフォーム開発＆スマートコントラクト監査",
+                roadmap_q1_2024_li2: "ウェブサイトローンチ＆ブランド構築",
+                roadmap_q1_2024_li3: "コミュニティ構築＆初期パートナーシップ",
+                roadmap_q2_2024: "2024年第2四半期",
+                roadmap_q2_2024_li1: "公開販売＆DEX上場",
+                roadmap_q2_2024_li2: "ABAプラットフォーム初のプロジェクトローンチ",
+                roadmap_q2_2024_li3: "ステーキング＆ファーミングメカニズム実装",
+                roadmap_q3_2024: "2024年第3四半期",
+                roadmap_q3_2024_li1: "DAOガバナンス統合",
+                roadmap_q3_2024_li2: "クロスチェーン機能の研究開発",
+                roadmap_q3_2024_li3: "マーケティング＆グローバル展開の拡大",
+                roadmap_q4_2024: "2024年第4四半期",
+                roadmap_q4_2024_li1: "NFTマーケットプレイス統合",
+                roadmap_q4_2024_li2: "レイヤ2スケーリングソリューションの探求",
+                roadmap_q4_2024_li3: "戦略的パートナーシップ＆エコシステム成長",
+                social_title: "コミュニティに参加しよう",
+                footer_copyright: "&copy; 2024 ABA. 全著作権所有。"
+            }
+        };
+
+        const languageSelect = document.getElementById('language-select');
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const mainNav = document.getElementById('main-nav');
+
+        function applyTranslations(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = translations[lang][key];
+                    } else if (element.tagName === 'A' && element.closest('#main-nav')) {
+                        element.textContent = translations[lang][key];
+                    } else if (element.tagName === 'LI' && element.closest('#roadmap')) {
+                        element.textContent = translations[lang][key];
+                    }
+                    else {
+                        element.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+            document.title = translations[lang]['hero_title'] ? `${translations[lang]['hero_title']} - ABA` : "ABA - Web3 Launchpad";
+        }
+
+        languageSelect.addEventListener('change', (event) => {
+            const selectedLang = event.target.value;
+            localStorage.setItem('selectedLanguage', selectedLang);
+            applyTranslations(selectedLang);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+            languageSelect.value = savedLang;
+            applyTranslations(savedLang);
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    const headerOffset = document.querySelector('header').offsetHeight;
+                    const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        hamburgerMenu.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        hamburgerMenu.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            hamburgerMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
