@@ -1,0 +1,33 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#C0C0C0" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    
+    <radialGradient id="ceramicGreen" cx="50%" cy="50%" r="50%" fx="30%" fy="30%">
+      <stop offset="0%" stop-color="#007A4D" />
+      <stop offset="100%" stop-color="#00301C" />
+    </radialGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="95" fill="url(#ceramicGreen)" stroke="#00100C" stroke-width="2"/>
+
+  <circle cx="100" cy="100" r="85" fill="none" stroke="url(#silverGrad)" stroke-width="10"/>
+
+  <path d="M100 55 L139 77.5 V122.5 L100 145 L61 122.5 V77.5 L100 55 Z"
+    fill="none"
+    stroke="url(#silverGrad)"
+    stroke-width="10"
+    stroke-linejoin="round"/>
+
+  <path d="M100 55 V145 M61 77.5 L139 122.5 M139 77.5 L61 122.5"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-opacity="0.7"/>
+
+  <circle cx="100" cy="100" r="15" fill="#FFFFFF"/>
+</svg>
